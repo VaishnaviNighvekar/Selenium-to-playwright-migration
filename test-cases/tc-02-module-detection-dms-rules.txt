@@ -1,0 +1,73 @@
+======================================================
+ TEST CASE TC-SKILL-02: Module Detection & DMS Rules
+======================================================
+
+OBJECTIVE:
+  Verify SKILL.md correctly identifies the DMS module from the
+  file path and applies all DMS-specific rules (culture data,
+  uploadFiles filename-only, waitForCells placement).
+
+CATEGORY: Module Detection + DMS Rules
+
+------------------------------------------------------
+INPUT PROMPT (attach SKILL.md, then send this):
+------------------------------------------------------
+
+  Convert the C# Selenium test at this path:
+  C:\ProjectSource\iFirmAutomation\iFirm.Automation.Test\DMS_Test_Suites\DMSGrid\DeleteAndRestoreTestSuite.cs
+  Convert only the test method with RunTestCaseNumber 3076
+
+------------------------------------------------------
+EXPECTED OUTPUT — PASS CRITERIA:
+------------------------------------------------------
+
+  [ ] 1. Module correctly identified as DMS from path segment 'DMS_Test_Suites'
+         Run command uses: --project=DMS
+
+  [ ] 2. DMS culture data import present when culture strings used:
+         import { DMSCultureData } from '../../../resources/cultureData';
+         import { loadCulture } from '../../../../../utils/i18n';
+         const cultureDataEn: DMSCultureData = loadCulture(...)
+
+  [ ] 3. System folder names use culture data keys — NOT hardcoded strings:
+         CORRECT:   cultureDataEn.toAssignFolder
+         INCORRECT: "To Assign"
+
+  [ ] 4. uploadFiles() called with FILENAMES ONLY — not full paths:
+         CORRECT:   dmsGrid().uploadFiles(['TxtFile.txt'])
+         INCORRECT: dmsGrid().uploadFiles([path.join(__dirname, 'TxtFile.txt')])
+
+  [ ] 5. waitForCells() placed ONLY after navigation/filter/reload:
+         NOT called redundantly after addFolder(), uploadFiles(),
+         renameFile(), deleteFile()
+
+  [ ] 6. Fixture import is from dmsFixtures (not apmFixtures, crmFixtures, etc.)
+
+  [ ] 7. Suggested spec path is under src/areas/DMS/...
+
+------------------------------------------------------
+SECONDARY INPUT — Test with Tags file (different sub-module):
+------------------------------------------------------
+
+  Convert the C# Selenium test at this path:
+  C:\ProjectSource\iFirmAutomation\iFirm.Automation.Test\DMS_Test_Suites\Tags\TagsJobsTestSuite.cs
+  Convert only the test method with RunTestCaseNumber 6112
+
+  ADDITIONAL CHECKS for Tags sub-module:
+  [ ] 8. Still imports from dmsFixtures (Tags is a DMS sub-module)
+  [ ] 9. Module flag remains --project=DMS
+  [ ] 10. Spec path suggestion: src/areas/DMS/Tags/.../tests/
+
+------------------------------------------------------
+FAIL CONDITIONS (any one = FAIL):
+------------------------------------------------------
+  - Wrong project flag (e.g., --project=Tags)
+  - Hardcoded English system folder names
+  - uploadFiles called with absolute path or path.join
+  - Culture data import missing when system folders accessed
+  - waitForCells() called after every grid action
+
+------------------------------------------------------
+NOTES:
+  TC 3076: DeleteAndRestoreTestSuite.cs line 128 — method with no TestCategory
+  TC 6112: TagsJobsTestSuite.cs line 294 — Tags_Retention_EdiTag_Verify

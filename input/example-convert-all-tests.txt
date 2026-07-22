@@ -1,0 +1,54 @@
+======================================================
+ EXAMPLE 3 — Convert ALL test methods in a file
+======================================================
+
+WHEN TO USE:
+  You want to migrate an entire C# test class at once.
+  All [TestMethod] methods in the file will be converted.
+
+SYNTAX:
+  Convert all test methods in this C# Selenium file:
+  <FULL_PATH_TO_CS_FILE>
+
+------------------------------------------------------
+REAL EXAMPLE — full DMS Tags suite:
+------------------------------------------------------
+
+  Convert all test methods in this C# Selenium file:
+  C:\ProjectSource\iFirmAutomation\iFirm.Automation.Test\DMS_Test_Suites\Tags\TagsJobsTestSuite.cs
+
+------------------------------------------------------
+REAL EXAMPLE — full DMS ClientDocuments suite:
+------------------------------------------------------
+
+  Convert all test methods in this C# Selenium file:
+  C:\ProjectSource\iFirmAutomation\iFirm.Automation.Test\DMS_Test_Suites\ClientDocuments\FilterSectionTestSuite.cs
+
+------------------------------------------------------
+SYNTAX (convert all, but skip specific TCs):
+  Convert all test methods in this C# Selenium file:
+  <FULL_PATH_TO_CS_FILE>
+  Skip these TC numbers: <TC_NUMBER1>, <TC_NUMBER2>
+
+------------------------------------------------------
+SYNTAX (convert all, target a specific output spec file):
+  Convert all test methods in this C# Selenium file:
+  <FULL_PATH_TO_CS_FILE>
+  Append the output to:
+  src/areas/DMS/Tags/addTags/tests/addDeleteTags.spec.ts
+
+------------------------------------------------------
+MODULE PATH REFERENCE (for output spec file placement):
+  DMS   → src/areas/DMS/<Feature>/tests/<name>.spec.ts
+  APM   → src/areas/APM/<Feature>/tests/<name>.spec.ts
+  CRM   → src/areas/CRM/<Feature>/tests/<name>.spec.ts
+  FE    → src/areas/FE/<Feature>/tests/<name>.spec.ts
+  Portal→ src/areas/Portal/<Feature>/tests/<name>.spec.ts
+
+------------------------------------------------------
+NOTES:
+  - Attach SKILL.md as a file in Copilot Chat first
+  - For large files (50+ test methods), prefer converting by TC number
+    or method name in batches to stay within context limits
+  - The AI outputs a full .spec.ts file + migration summary table
+    listing all TC numbers migrated

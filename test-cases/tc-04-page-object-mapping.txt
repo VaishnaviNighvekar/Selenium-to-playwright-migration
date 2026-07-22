@@ -1,0 +1,82 @@
+======================================================
+ TEST CASE TC-SKILL-04: Page Object Mapping Accuracy
+======================================================
+
+OBJECTIVE:
+  Verify SKILL.md correctly maps C# iFirmApp PO calls to their
+  Playwright equivalents without inventing wrong method names.
+
+CATEGORY: PO Mapping + Method Name Accuracy
+
+------------------------------------------------------
+INPUT PROMPT:
+------------------------------------------------------
+
+  Convert the C# Selenium test at this path:
+  C:\ProjectSource\iFirmAutomation\iFirm.Automation.Test\DMS_Test_Suites\Tags\TagsJobsTestSuite.cs
+  Convert only the test method with RunTestCaseNumber 6158
+
+------------------------------------------------------
+C# → PLAYWRIGHT MAPPING VERIFICATION TABLE:
+------------------------------------------------------
+
+  For each C# call found in the method, verify the AI produced
+  the correct Playwright equivalent:
+
+  [ ] 1.  NavigateToDocumentsTab_JobDetails()
+          → jobsPage().load() + openFirstJob() + jobDetailsPage().clickOnDocumentsTab() + dmsGrid().waitForCells()
+          NOT: jobDetailsPage().navigateToDocuments()   [WRONG]
+          NOT: menuItemsPage().clickDMSMenu()           [WRONG]
+
+  [ ] 2.  iFirmapp.JobDetails.DMS.OpenFileFolder(name)
+          → iFirmApp.dmsGrid().openFileOrFolder(name)
+          NOT: dmsGrid().openFolder(name)               [WRONG]
+
+  [ ] 3.  iFirmapp.JobDetails.DMS.VerifyFileOrFolderIsDisplayed(name)
+          → expect(await iFirmApp.dmsGrid().verifyFileFolderDisplayInGrid(name)).toBeTruthy()
+
+  [ ] 4.  Assert.IsTrue(condition, "msg")
+          → expect(condition).toBeTruthy()
+          NOT: assert(condition)                        [WRONG]
+
+  [ ] 5.  Log.LogVerification(flag, "msg")
+          → expect(flag).toBeTruthy()
+          (Log statements dropped — no equivalent in Playwright)
+
+  [ ] 6.  StringEnum.GetStringValue(SystemFolders.ToAssign)
+          → cultureDataEn.toAssignFolder
+          NOT: "To Assign"                              [WRONG]
+
+  [ ] 7.  Any C# PO call NOT in SKILL.md 3C mapping table:
+          → Must be marked with // ⚠️ ASSUMED comment
+          → Must be camelCase conversion of original name
+          EXAMPLE: iFirmapp.JobDetails.DMS.VerifyifSearchedTagIsDisplayed(...)
+          → iFirmApp.dmsGrid().verifyIfSearchedTagIsDisplayed(...) // ⚠️ ASSUMED
+
+  [ ] 8.  No PO instantiation in spec:
+          NOT: const grid = new DmsGrid(page)           [WRONG]
+          CORRECT: iFirmApp.dmsGrid()
+
+  [ ] 9.  Login pattern correct:
+          NOT: loginPage.login(username, password)      [WRONG]
+          CORRECT: loginPage.LoginToApp(username, password, true)
+
+  [ ] 10. Navigation to DMS:
+          NOT: menuItemsPage().clickDMSMenu()           [WRONG]
+          CORRECT: menuItemsPage().goToDocumentsSection()
+                   menuItemsPage().goToDocumentsPage()
+
+------------------------------------------------------
+FAIL CONDITIONS (any one = FAIL):
+------------------------------------------------------
+  - Any WRONG example above appears in output
+  - Culture string hardcoded ("To Assign", "Permanent", "Contact Documents")
+  - loginPage.login() used
+  - new DmsGrid(page) or any PO instantiated directly
+  - Assumed methods NOT marked with // ⚠️ ASSUMED
+
+------------------------------------------------------
+NOTES:
+  TC 6158: Jobs_VerifyTagSearchUsingContains (TagsJobsTestSuite.cs line 69)
+  This test uses iFirmapp.JobDetails.DMS.VerifyifSearchedTagIsDisplayed which
+  is NOT in SKILL.md 3C table → must appear as ⚠️ ASSUMED in output

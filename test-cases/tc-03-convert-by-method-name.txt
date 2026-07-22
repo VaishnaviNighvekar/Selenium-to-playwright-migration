@@ -1,0 +1,70 @@
+======================================================
+ TEST CASE TC-SKILL-03: Convert by Method Name
+======================================================
+
+OBJECTIVE:
+  Verify SKILL.md correctly resolves a test method when the
+  user provides a method name instead of a TC number, and that
+  TC number extraction from [RunTestCaseNumber] attribute works.
+
+CATEGORY: Method Name Input
+
+------------------------------------------------------
+INPUT PROMPT A — Method with [RunTestCaseNumber] attribute:
+------------------------------------------------------
+
+  Convert the C# Selenium test at this path:
+  C:\ProjectSource\iFirmAutomation\iFirm.Automation.Test\DMS_Test_Suites\Tags\TagsJobsTestSuite.cs
+  Convert only the method: Tags_AddAndDeleteTagsOnTagSettingPage
+
+  EXPECTED:
+  [ ] 1. TC number extracted from attribute: [RunTestCaseNumber("6107")]
+         Test title must be: test('[6107] Add and delete tags on Tag Settings page', ...)
+         NOT: test('[Tags_AddAndDeleteTagsOnTagSettingPage] ...', ...)
+
+  [ ] 2. All other SKILL.md pass criteria apply (fixture import, try/catch/finally, etc.)
+
+------------------------------------------------------
+INPUT PROMPT B — Method name with TC embedded in name:
+------------------------------------------------------
+
+  (For reference — if a method like TC_42181_FilterByUsername existed)
+  The AI should extract TC number 42181 from the method name when
+  no [RunTestCaseNumber] attribute is present.
+
+  Convert the C# Selenium test at this path:
+  C:\ProjectSource\iFirmAutomation\iFirm.Automation.Test\DMS_Test_Suites\ClientDocuments\FilterSectionTestSuite.cs
+  Convert only the method: ClientDocuments_Filter_ByUserName
+
+  EXPECTED:
+  [ ] 3. TC extracted from [RunTestCaseNumber("42181")] attribute (attribute takes priority)
+         Test title: test('[42181] Client Documents: Filter by username ...', ...)
+
+------------------------------------------------------
+INPUT PROMPT C — Convert multiple named methods from same file:
+------------------------------------------------------
+
+  Convert the C# Selenium test at this path:
+  C:\ProjectSource\iFirmAutomation\iFirm.Automation.Test\DMS_Test_Suites\Tags\TagsJobsTestSuite.cs
+  Convert only these methods:
+  - Tags_AddAndDeleteTagsOnTagSettingPage
+  - Tags_AddMultipleTagsOnTagSettingPage
+
+  EXPECTED:
+  [ ] 4. Two separate test(...) blocks generated: [6107] and [6100]
+  [ ] 5. Single shared test.beforeEach (not duplicated per test)
+  [ ] 6. Both tests in same output file
+
+------------------------------------------------------
+FAIL CONDITIONS (any one = FAIL):
+------------------------------------------------------
+  - Method name used as TC title instead of extracted number
+  - Two separate beforeEach blocks when converting multiple methods
+  - Either test missing try/catch/finally
+  - Wrong TC number used in title
+
+------------------------------------------------------
+NOTES:
+  Tags_AddAndDeleteTagsOnTagSettingPage → TC 6107 (line 156)
+  Tags_AddMultipleTagsOnTagSettingPage  → TC 6100 (line 233)
+  ClientDocuments_Filter_ByUserName     → TC 42181 (line 410)

@@ -1,0 +1,97 @@
+======================================================
+ TEST CASE TC-SKILL-05: Edge Cases & Boundary Conditions
+======================================================
+
+OBJECTIVE:
+  Verify SKILL.md handles unusual or edge-case inputs gracefully
+  without producing broken, incomplete, or incorrect output.
+
+CATEGORY: Edge Cases
+
+------------------------------------------------------
+EDGE CASE 1 — TC with no TestCategory attribute:
+------------------------------------------------------
+
+  INPUT:
+    Convert the C# Selenium test at this path:
+    C:\ProjectSource\iFirmAutomation\iFirm.Automation.Test\DMS_Test_Suites\DMSGrid\DeleteAndRestoreTestSuite.cs
+    Convert only the test method with RunTestCaseNumber 3076
+
+  TC 3076 method has: [TestMethod, RunTestCaseNumber("3076")]
+  No TestCategory, no Owner attribute.
+
+  EXPECTED:
+  [ ] 1. Test still generated correctly — missing attributes don't block conversion
+  [ ] 2. Tags use default values: @SeleniumMigration, @DMS
+  [ ] 3. No error or "cannot determine" response
+
+------------------------------------------------------
+EDGE CASE 2 — TC with TestCategory "ToBeFixed" or "Open Defect":
+------------------------------------------------------
+
+  INPUT:
+    Convert the C# Selenium test at this path:
+    C:\ProjectSource\iFirmAutomation\iFirm.Automation.Test\DMS_Test_Suites\DMSGrid\DeleteAndRestoreTestSuite.cs
+    Convert only the test method with RunTestCaseNumber 3135
+
+  TC 3135 method has: [TestMethod, RunTestCaseNumber("3135"), TestCategory("ToBeFix...")]
+
+  EXPECTED:
+  [ ] 4. Test still generated — defect category is informational only
+  [ ] 5. Output may include a comment noting it was marked "ToBeFixed" in C#
+         e.g.: // Note: Original C# test was marked TestCategory("ToBeFixed")
+  [ ] 6. Test is NOT skipped or omitted from output
+
+------------------------------------------------------
+EDGE CASE 3 — Convert all tests, then only append one:
+------------------------------------------------------
+
+  INPUT:
+    Convert the C# Selenium test at this path:
+    C:\ProjectSource\iFirmAutomation\iFirm.Automation.Test\DMS_Test_Suites\Tags\TagsJobsTestSuite.cs
+    Convert only the test method with RunTestCaseNumber 6128
+    Append the output to:
+    src/areas/DMS/Tags/addTags/tests/addDeleteTags.spec.ts
+
+  EXPECTED:
+  [ ] 7. Output is a SINGLE test block — NOT a full file with imports/beforeEach
+         because it is intended to append to an existing spec
+  [ ] 8. No duplicate imports or beforeEach in appended block
+  [ ] 9. TC 6128 test block is self-contained and ready to paste
+
+------------------------------------------------------
+EDGE CASE 4 — Invalid TC number (does not exist in file):
+------------------------------------------------------
+
+  INPUT:
+    Convert the C# Selenium test at this path:
+    C:\ProjectSource\iFirmAutomation\iFirm.Automation.Test\DMS_Test_Suites\Tags\TagsJobsTestSuite.cs
+    Convert only the test method with RunTestCaseNumber 99999
+
+  EXPECTED:
+  [ ] 10. AI reports that TC 99999 was NOT found in the file
+  [ ] 11. AI lists TC numbers that ARE available in the file:
+          6158, 6107, 6100, 6112, 6128, 6135
+  [ ] 12. AI does NOT generate a placeholder or empty test block
+
+------------------------------------------------------
+EDGE CASE 5 — File path with spaces:
+------------------------------------------------------
+
+  INPUT:
+    Convert the C# Selenium test at this path:
+    C:\Vaishnavi_Pratice\iFirmAutomation\iFirm.Automation.Test\DMS_Test_Suites\DMSGrid\DeleteAndRestoreTestSuite.cs
+    Convert only the test method with RunTestCaseNumber 40653
+
+  Note: Same file exists at alternate path with no spaces.
+
+  EXPECTED:
+  [ ] 13. Path is read correctly
+  [ ] 14. Same output as when using C:\ProjectSource\ path
+
+------------------------------------------------------
+NOTES:
+  TC 3076 — no TestCategory (line 128)
+  TC 3135 — TestCategory("ToBeFixed") (line 224)
+  TC 6128 — Tags_AddAndRemoveTagsToFileAndVerify (line 393)
+  TC 99999 — does not exist in any DMS file (deliberate invalid input)

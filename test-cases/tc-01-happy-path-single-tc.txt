@@ -1,0 +1,79 @@
+======================================================
+ TEST CASE TC-SKILL-01: Happy Path — Single TC by Number
+======================================================
+
+OBJECTIVE:
+  Verify SKILL.md correctly converts a single known DMS test
+  method to Playwright TypeScript with zero assumptions.
+
+CATEGORY: Happy Path
+
+------------------------------------------------------
+INPUT PROMPT (attach SKILL.md, then send this):
+------------------------------------------------------
+
+  Convert the C# Selenium test at this path:
+  C:\ProjectSource\iFirmAutomation\iFirm.Automation.Test\DMS_Test_Suites\DMSGrid\DeleteAndRestoreTestSuite.cs
+  Convert only the test method with RunTestCaseNumber 40653
+
+------------------------------------------------------
+EXPECTED OUTPUT — PASS CRITERIA:
+------------------------------------------------------
+
+  [ ] 1. File starts with correct DMS fixture import:
+         import { test, expect } from '../../../dmsFixtures';
+         NOT from '@playwright/test'
+
+  [ ] 2. envConfig import present:
+         import { envConfig } from '../../../../../../playwright.config';
+
+  [ ] 3. test.beforeEach present with correct login pattern:
+         await loginPage.Launch(envConfig.URL);
+         await loginPage.LoginToApp(envConfig.IfirmUser.username, envConfig.IfirmUser.pass, true);
+
+  [ ] 4. Test title includes TC number in brackets:
+         test('[40653] ...
+
+  [ ] 5. Tags include @SeleniumMigration and @DMS
+
+  [ ] 6. Test body wrapped in try / catch / finally
+
+  [ ] 7. catch block sets: testInfo.status = 'failed'
+
+  [ ] 8. finally block contains cleanup (searchAndDeleteAllMatchingRecords or equivalent)
+
+  [ ] 9. Uses iFirmApp factory — NOT new DmsGrid(page):
+         iFirmApp.jobsPage()
+         iFirmApp.jobDetailsPage()
+         iFirmApp.dmsGrid()
+
+  [ ] 10. Correct PO method mappings used:
+          AddFolderToGrid     → dmsGrid().addFolder(...)
+          RenameFileOrFolder  → dmsGrid().renameFolder(...)
+          VerifyFileOrFolderIsDisplayed    → verifyFileFolderDisplayInGrid(...).toBeTruthy()
+          VerifyFileOrFolderIsNotDisplayed → verifyFileFolderDisplayInGrid(...).toBe(false)
+
+  [ ] 11. No hardcoded timeout values (no await page.waitForTimeout(...))
+
+  [ ] 12. No inline locators in spec file
+
+  [ ] 13. Migration Summary Table present at end with correct TC number
+
+  [ ] 14. Run command provided:
+          npx playwright test <file> --project=DMS
+
+------------------------------------------------------
+FAIL CONDITIONS (any one = FAIL):
+------------------------------------------------------
+  - import from '@playwright/test' instead of dmsFixtures
+  - new DmsGrid(page) used directly
+  - Missing try/catch/finally
+  - Placeholder text like [RENAME_METHOD] left in output
+  - Wrong module flag (--project=APM or --project=CRM)
+  - waitForCells() called after addFolder/renameFolder (violates DMS rule 3E)
+
+------------------------------------------------------
+NOTES:
+  Source file: DeleteAndRestoreTestSuite.cs
+  Method: RenameFolderAndValidateGrid (line 3117)
+  TC: 40653 — found at line 3116

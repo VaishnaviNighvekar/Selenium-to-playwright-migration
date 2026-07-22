@@ -1,0 +1,33 @@
+======================================================
+ EXAMPLE 1 — Convert a single test by RunTestCaseNumber
+======================================================
+
+WHEN TO USE:
+  You know the exact TC number and want only that one test converted.
+
+SYNTAX:
+  Convert the C# Selenium test at this path:
+  <FULL_PATH_TO_CS_FILE>
+  Convert only the test method with RunTestCaseNumber <TC_NUMBER>
+
+------------------------------------------------------
+REAL EXAMPLE:
+------------------------------------------------------
+
+  Convert the C# Selenium test at this path:
+  C:\ProjectSource\iFirmAutomation\iFirm.Automation.Test\DMS_Test_Suites\DMSGrid\DeleteAndRestoreTestSuite.cs
+  Convert only the test method with RunTestCaseNumber 40653
+
+------------------------------------------------------
+ANOTHER EXAMPLE — different DMS suite:
+------------------------------------------------------
+
+  Convert the C# Selenium test at this path:
+  C:\ProjectSource\iFirmAutomation\iFirm.Automation.Test\DMS_Test_Suites\Tags\TagsJobsTestSuite.cs
+  Convert only the test method with RunTestCaseNumber 6158
+
+------------------------------------------------------
+NOTES:
+  - Attach SKILL.md as a file in Copilot Chat first
+  - Then paste the prompt above as your message
+  - The AI reads the .cs file directly from the path — no need to copy/paste the C# code
